@@ -1,0 +1,237 @@
+@import 'variables.css';
+
+/* --- Reset & Base --- */
+* {
+    box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-head);
+    margin: 0;
+    font-weight: 700;
+}
+
+button {
+    cursor: pointer;
+    font-family: var(--font-body);
+    border: none;
+    outline: none;
+    transition: transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* --- Mobile Typography --- */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem !important;
+    }
+
+    h2 {
+        font-size: 1.5rem !important;
+    }
+
+    p {
+        font-size: 0.95rem !important;
+    }
+}
+
+/* --- Utilities --- */
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.text-gold {
+    background: linear-gradient(to bottom, var(--color-primary-gold-bright), var(--color-primary-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(170, 140, 44, 0.2);
+}
+
+.text-danger {
+    color: var(--color-accent-red);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Glassmorphism --- */
+.glass-panel {
+    background: var(--color-bg-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border-radius: var(--radius-md);
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primary-gold-dim), var(--color-primary-gold));
+    color: #111;
+    padding: 12px 24px;
+    border-radius: var(--radius-full);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #a31c1c, #da3b3b);
+    color: white;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(218, 59, 59, 0.3);
+}
+
+/* --- Animations --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.float-anim {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* --- Live Dot --- */
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background: #ff4444;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 10px #ff4444;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+    100% {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+}
+
+/* --- Mobile Grid Override --- */
+@media (max-width: 600px) {
+    .game-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        /* Force 2 columns */
+        gap: 10px !important;
+    }
+
+    .game-card {
+        height: 120px !important;
+    }
+
+    .game-card i {
+        font-size: 2rem !important;
+        margin-bottom: 8px !important;
+    }
+
+    .game-card span {
+        font-size: 0.7rem !important;
+    }
+
+    /* Jackpot Ticker Responsive */
+    .jackpot-panel {
+        flex-direction: column !important;
+        gap: 20px !important;
+        margin: 0 10px 30px 10px !important;
+        padding: 15px !important;
+    }
+
+    .jackpot-divider {
+        width: 50% !important;
+        height: 1px !important;
+        margin: 10px 0 !important;
+    }
+
+    .jackpot-counter {
+        font-size: 1.5rem !important;
+        /* Smaller font for mobile */
+        word-break: break-all;
+    }
+
+    /* Hero Fixes */
+    .hero-section {
+        min-height: 300px !important;
+        padding: 20px !important;
+        background-attachment: scroll !important;
+        /* Fix parallax issues on mobile */
+    }
+
+    .hero-content h1 {
+        font-size: 2rem !important;
+    }
+
+    /* HUD Fixes */
+    .hud-container {
+        flex-direction: column !important;
+        gap: 10px;
+        padding: 10px !important;
+    }
+
+    .hud-left,
+    .hud-right {
+        width: 100%;
+        justify-content: space-between !important;
+        gap: 0 !important;
+    }
+
+    .hud-right {
+        border-top: 1px solid #333;
+        padding-top: 10px;
+    }
+}
